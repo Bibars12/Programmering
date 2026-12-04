@@ -14,23 +14,34 @@ var player = {x: 100, y:300, size:20, color:"black",speed:4};
 
 
 
-function update(){
-clearScreen()
-
-text(20, 30, 24, "hinderbana mario", "black")
+function update() {
+    clearScreen();
 
 
-fill("lightblue") 
+ //text(20, 30, 24, "hinderbana mario", "black");
 
 
-circle(100, 150, 50, "black") 
+
+
+    circle(player.x, player.y, player.size, player.color); 
+    
+    if(keyboard.d){
+        player.x = player.x + player.speed;
+    }
+    
+    if(keyboard.a){
+       player.x = player.x - player.speed; 
+    }
+
+    if(keyboard.w){
+        player.y = player.y - player.speed;
+    }
+    if(keyboard.s)  {
+        player.y = player.y + player.speed;
+    }
+
+
 }
-
-
-
-
-
-
 
 
 
