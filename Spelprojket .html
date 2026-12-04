@@ -9,9 +9,11 @@
 
 <script src="http://koda.nu/simple.js">
 
-var player = {x: 100, y:300, size:20, color:"black",speed:4};
+var player = {x: 100, y:300, size:20, color:"black",speed:4, vy:0};
 
-
+var ground = 348;  //  marios y när han står på marken
+var gravity = 0.8;  // hur hårt tyngdkraften drar honom nedåt
+var jumpPower = 14;  // Hur kraftigt han hoppr
 
 
 function update() {
@@ -39,8 +41,16 @@ function update() {
     if(keyboard.s)  {
         player.y = player.y + player.speed;
     }
-
-
+    
+    if(keyboard.space && player.y == ground){
+      player.vy = jumpPower
+    }
+    player.vy = player.vy + gravity;
+    player.y = player.y + player.vy;
+if(player.y > ground){
+    player.y =ground;
+    player.vy = 0
+}
 }
 
 
